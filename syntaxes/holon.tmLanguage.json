@@ -1,0 +1,164 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Holon",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#operators" },
+    { "include": "#property-lines" },
+    { "include": "#subjects" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.number-sign.holon",
+          "match": "\\s*#.*$"
+        }
+      ]
+    },
+    "property-lines": {
+      "begin": "^(\\s*)([A-Za-z0-9_\\- ]+)(:)",
+      "beginCaptures": {
+        "2": { "name": "entity.name.tag.holon" },
+        "3": { "name": "punctuation.separator.key-value.holon" }
+      },
+      "end": "$",
+      "patterns": [
+        { "include": "#expression" }
+      ]
+    },
+    "expression": {
+      "comment": "Shared rules for values, punctuation, and identifiers",
+      "patterns": [
+        { "include": "#strings" },
+        { "include": "#numbers" },
+        { "include": "#units" },
+        { "include": "#booleans" },
+        { "include": "#properties" },
+        { "include": "#punctuation" },
+        { "include": "#identifiers" }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.holon",
+          "match": "\"[^\"]*\""
+        },
+        {
+          "name": "string.quoted.single.holon",
+          "match": "'[^']*'"
+        },
+        {
+          "comment": "Highlights paths like /api/v1/charge",
+          "name": "string.unquoted.path.holon",
+          "match": "(?<!\\w)\\/[\\w\\-\\.\\/]+"
+        }
+      ]
+    },
+    "numbers": {
+      "comment": "Matches pure numbers. Must be before identifiers.",
+      "name": "constant.numeric.holon",
+      "match": "\\b\\d+(\\.\\d+)?\\b"
+    },
+    "units": {
+      "comment": "Matches numbers with units (e.g. 60s, 100ms, 50%). Must be before identifiers.",
+      "match": "\\b(\\d+(\\.\\d+)?)([a-zA-Z%]+)\\b",
+      "captures": {
+        "1": { "name": "constant.numeric.holon" },
+        "3": { "name": "keyword.other.unit.holon" }
+      }
+    },
+    "booleans": {
+      "patterns": [
+        {
+          "name": "constant.language.boolean.holon",
+          "match": "\\b(true|false|null)\\b"
+        }
+      ]
+    },
+    "properties": {
+      "patterns": [
+        {
+          "comment": "Highlights 'Key:' patterns. Uses entity.name.tag for Blue/Red pop.",
+          "match": "\\b([A-Za-z0-9_\\- ]+)(:)",
+          "captures": {
+            "1": { "name": "entity.name.tag.holon" },
+            "2": { "name": "punctuation.separator.key-value.holon" }
+          }
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.section.parens.begin.holon",
+          "match": "\\("
+        },
+        {
+          "name": "punctuation.section.parens.end.holon",
+          "match": "\\)"
+        },
+        {
+          "name": "punctuation.section.brackets.begin.holon",
+          "match": "\\["
+        },
+        {
+          "name": "punctuation.section.brackets.end.holon",
+          "match": "\\]"
+        },
+        {
+          "name": "punctuation.separator.holon",
+          "match": ","
+        }
+      ]
+    },
+    "identifiers": {
+      "patterns": [
+        {
+          "comment": "Unified identifier rule. Matches words starting with letter OR number, allowing _ and -.",
+          "name": "entity.name.type.holon",
+          "match": "\\b[a-zA-Z0-9][a-zA-Z0-9_\\-]*\\b"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "comment": "Symbol Mode (+, ^, <-, ->, :)",
+          "begin": "^(\\s*)(:|\\+|\\^|<-|->)\\s*",
+          "beginCaptures": {
+            "2": { "name": "keyword.operator.holon" }
+          },
+          "end": "$",
+          "patterns": [
+            { "include": "#expression" }
+          ]
+        },
+        {
+          "comment": "Verbose Mode (CONTAINS, BELONGS TO, etc)",
+          "begin": "^(\\s*)(CONTAINS|BELONGS TO|NEEDS|TRIGGERS)\\b\\s*",
+          "beginCaptures": {
+            "2": { "name": "keyword.control.holon" }
+          },
+          "end": "$",
+          "patterns": [
+            { "include": "#expression" }
+          ]
+        }
+      ]
+    },
+    "subjects": {
+      "comment": "Lines that do not start with an operator are Subjects",
+      "begin": "^(\\s*)(?!#|:|\\+|\\^|<-|->|\\bCONTAINS\\b|\\bBELONGS\\s+TO\\b|\\bNEEDS\\b|\\bTRIGGERS\\b)([^\\s].*?)(?=$|\\s+[:\\(\\[])",
+      "beginCaptures": {
+        "2": { "name": "entity.name.class.holon" }
+      },
+      "end": "$",
+      "patterns": [
+        { "include": "#expression" }
+      ]
+    }
+  },
+  "scopeName": "source.holon"
+}

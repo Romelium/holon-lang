@@ -1,0 +1,73 @@
+{
+  "name": "holon-lang",
+  "displayName": "Holon",
+  "description": "A structural language for systems thinking, architecture, and logic.",
+  "version": "0.1.0",
+  "publisher": "Romelium",
+  "icon": "icon.png",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.107.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Visualization",
+    "Snippets",
+    "Education"
+  ],
+  "keywords": [
+    "holon",
+    "systems thinking",
+    "architecture",
+    "modeling",
+    "logic",
+    "pseudo-code",
+    "diagram",
+    "llm context"
+  ],
+  "galleryBanner": {
+    "color": "#2c3e50",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Romelium/holon-lang"
+  },
+  "bugs": {
+    "url": "https://github.com/Romelium/holon-lang/issues"
+  },
+  "homepage": "https://github.com/Romelium/holon-lang/blob/main/README.md",
+  "contributes": {
+    "languages": [
+      {
+        "id": "holon",
+        "aliases": [
+          "Holon",
+          "holon"
+        ],
+        "extensions": [
+          ".hln",
+          ".holon"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "icon.svg",
+          "dark": "icon.svg"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "holon",
+        "scopeName": "source.holon",
+        "path": "./syntaxes/holon.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "holon",
+        "path": "./snippets/holon.json"
+      }
+    ]
+  }
+}

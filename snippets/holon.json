@@ -1,0 +1,37 @@
+{
+  "New Subject Block": {
+    "prefix": "sub",
+    "body": [
+      "${1:SubjectName}",
+      "\t+ ${2:Component}",
+      "\t<- ${3:Dependency}",
+      "\t-> ${4:Result}"
+    ],
+    "description": "Create a new Subject with basic relationships"
+  },
+  "Contains (+)": {
+    "prefix": "+",
+    "body": ["+ ${1:Component}"],
+    "description": "Composition: The Subject is made of this."
+  },
+  "Belongs To (^)": {
+    "prefix": "^",
+    "body": ["^ ${1:Group}"],
+    "description": "Aggregation: The Subject is part of this."
+  },
+  "Needs (<-)": {
+    "prefix": ["<-", "<"],
+    "body": ["<- ${1:Requirement}"],
+    "description": "Dependency: Required for Subject to exist."
+  },
+  "Triggers (->)": {
+    "prefix": ["->", ">"],
+    "body": ["-> ${1:Consequence}"],
+    "description": "Consequence: Caused by the Subject."
+  },
+  "Property (Key: Value)": {
+    "prefix": ":",
+    "body": ["${1:Key}: ${2:Value}"],
+    "description": "Insert a property key-value pair."
+  }
+}
